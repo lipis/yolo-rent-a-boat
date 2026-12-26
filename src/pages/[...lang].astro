@@ -1,0 +1,317 @@
+---
+import { getAbsoluteLocaleUrl, getRelativeLocaleUrl } from 'astro:i18n';
+import '@fontsource-variable/commissioner';
+import '@fontsource-variable/sofia-sans-extra-condensed/wght-italic.css';
+import '../styles/global.css';
+import bay from '../data/bay.json';
+import { list } from '../data/boats';
+import * as site from '../data/site';
+import { languages } from '../text';
+
+export const getStaticPaths = () =>
+  Object.keys(languages).map((locale) => ({
+    params: { lang: locale === 'el' ? undefined : locale },
+    props: { locale },
+  }));
+
+const { locale } = Astro.props;
+const text = languages[locale];
+const flags = import.meta.glob<string>(
+  '/node_modules/flag-icons/flags/4x3/{gr,gb,ro,rs,bg}.svg',
+  { eager: true, query: '?url', import: 'default' },
+);
+const flag = (code: string) =>
+  flags[`/node_modules/flag-icons/flags/4x3/${code}.svg`];
+
+const boats = {
+  ...text.boats,
+  lang: text.lang,
+  messageForTeam: ['el', 'en'].includes(locale)
+    ? undefined
+    : languages.en.boats.message,
+};
+const people = 4;
+const month = 2;
+const hello = ['el', 'en'].includes(locale)
+  ? text.hello
+  : `${text.hello}\n\n${languages.en.hello}`;
+
+// Only the owner's own address belongs in search results, not the draft.
+const live = Astro.site!.hostname.endsWith('yolorentaboat.gr');
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+const [madeBefore, madeAfter] = text.made.split('{lipis}');
+---
+
+<!doctype html>
+<html lang={text.lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, viewport-fit=cover" />
+    <title>{text.title}</title>
+    <meta name="description" content={text.description} />
+    {!live && <meta name="robots" content="noindex" />}
+    <meta name="theme-color" content="#46d1d3" />
+    <link rel="canonical" href={getAbsoluteLocaleUrl(locale)} />
+    {Object.entries(languages).map(([other, { lang }]) => (
+      <link
+        rel="alternate"
+        hreflang={lang}
+        href={getAbsoluteLocaleUrl(other)}
+      />
+    ))}
+    <link
+      rel="alternate"
+      hreflang="x-default"
+      href={getAbsoluteLocaleUrl('en')}
+    />
+    <link rel="icon" href={`${base}favicon.svg`} type="image/svg+xml" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={text.title} />
+    <meta property="og:description" content={text.description} />
+    <meta property="og:url" content={getAbsoluteLocaleUrl(locale)} />
+    <meta
+      property="og:image"
+      content={new URL(`${base}${locale}.png`, Astro.site).href}
+    />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+  </head>
+  <body>
+    <header class="hero" id="top">
+      <svg id="map" viewBox="150 290 768 480" aria-hidden="true">
+        <defs>
+          <path id="land" d={bay.land} />
+        </defs>
+        <g fill="none" stroke-linejoin="round">
+          <use href="#land" stroke="#5edad7" stroke-width="44" />
+          <use href="#land" stroke="#77e1da" stroke-width="28" />
+          <use href="#land" stroke="#9cece1" stroke-width="13" />
+        </g>
+        <use
+          href="#land"
+          fill="#2f7350"
+          stroke="#f7ecca"
+          stroke-width="3"
+          stroke-linejoin="round"
+        />
+        {['#3a8059', '#478d63', '#559a6e', '#66a77b'].map((fill, i) => (
+          <path d={bay.relief[i]} fill={fill} />
+        ))}
+        <polyline
+          id="wake"
+          fill="none"
+          stroke="#fff"
+          stroke-width="2.2"
+          stroke-linecap="round"
+          stroke-dasharray="1 5"
+        />
+        <g id="target" visibility="hidden">
+          <circle r="5" fill="none" stroke="#06343f" stroke-width="1.6" />
+          <circle r="1.4" fill="#06343f" />
+        </g>
+        <g id="boat">
+          <path
+            d="M9 0C5 -4.6 0 -4.6 -7 -4.2V4.2C0 4.6 5 4.6 9 0Z"
+            fill="#fff"
+            stroke="#06343f"
+            stroke-width="1.3"
+          />
+          <path d="M2 -2.6V2.6L-4.5 2.4V-2.4Z" fill="#ff6a2b" />
+        </g>
+      </svg>
+      <div class="top">
+        <a class="brand" href="#top">
+          {site.name}
+        </a>
+        <button
+          class="lang"
+          type="button"
+          popovertarget="languages"
+          aria-label={`${text.languages}: ${text.name}`}
+        >
+          <img
+            class="flag"
+            src={flag(text.flag)}
+            alt=""
+            width="24"
+            height="18"
+          />
+          {locale.toUpperCase()}
+        </button>
+      </div>
+      <nav id="languages" popover aria-label={text.languages}>
+        {Object.entries(languages).map(
+          ([other, { lang, name, flag: code }]) => (
+            <a
+              href={getRelativeLocaleUrl(other)}
+              lang={lang}
+              hreflang={lang}
+              aria-current={other === locale ? 'page' : undefined}
+            >
+              <img
+                class="flag"
+                src={flag(code)}
+                alt=""
+                width="24"
+                height="18"
+                loading="lazy"
+              />
+              {name}
+            </a>
+          ),
+        )}
+      </nav>
+      <div class="say">
+        <h1>{text.headline}</h1>
+        <p>{text.intro}</p>
+        <div class="go">
+          <a class="btn" href="#boats">
+            {text.find}
+          </a>
+        </div>
+      </div>
+      <button class="stop" type="button" data-x="467" data-y="437">
+        {text.map.lagoon}
+      </button>
+      <button class="stop l" type="button" data-x="417" data-y="422">
+        {text.map.kryftos}
+      </button>
+      <button class="stop" type="button" data-x="470" data-y="687" data-base>
+        {text.map.vourvourou}
+      </button>
+      <p class="hint" id="hint" aria-live="polite">
+        {text.map.hint}
+      </p>
+    </header>
+    <main>
+      <section id="boats">
+        <div class="in">
+          <h2>{text.howMany}</h2>
+          <p class="lead">{text.pick}</p>
+          <div class="pick">
+            <div>
+              <span class="q">{text.onBoard}</span>
+              <div class="step">
+                <button type="button" id="less" aria-label={text.fewer}>
+                  −
+                </button>
+                <output id="people">{people}</output>
+                <button type="button" id="more" aria-label={text.more}>
+                  +
+                </button>
+              </div>
+            </div>
+            <div>
+              <span class="q">{text.month}</span>
+              <div class="months" id="months">
+                {text.months.map((name, i) => (
+                  <button
+                    type="button"
+                    aria-pressed={String(i === month) as 'true' | 'false'}
+                  >
+                    {name}
+                  </button>
+                ))}
+              </div>
+            </div>
+          </div>
+          <div id="list" set:html={list(boats, people, month)} />
+          <p class="note">{text.fuel}</p>
+        </div>
+      </section>
+      <section class="day">
+        <div class="in">
+          <h2>{text.day}</h2>
+          <ol>
+            {text.steps.map(([title, body]) => (
+              <li>
+                <h3>{title}</h3>
+                <p>{body}</p>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
+      <section>
+        <div class="in know">
+          <h2>{text.know}</h2>
+          <div>
+            {text.questions.map(([question, answer], i) => (
+              <details open={i === 0}>
+                <summary>{question}</summary>
+                <p>{answer}</p>
+              </details>
+            ))}
+          </div>
+        </div>
+      </section>
+      <section class="where">
+        <div class="in grid">
+          <div>
+            <h2>{text.contact}</h2>
+            <div class="btns">
+              <a class="btn" href={site.whatsapp(hello)}>
+                WhatsApp
+              </a>
+              <a class="btn alt" href={`tel:${site.phone}`}>
+                {text.call}
+              </a>
+              <a class="btn alt" href={site.directions}>
+                {text.directions}
+              </a>
+            </div>
+          </div>
+          <dl>
+            <div>
+              <dt>{text.phone}</dt>
+              <dd>
+                <a href={`tel:${site.phone}`}>+30 694 203 6302</a>
+              </dd>
+            </div>
+            <div>
+              <dt>Email</dt>
+              <dd>
+                <a href={`mailto:${site.email}`}>{site.email}</a>
+              </dd>
+            </div>
+            <div>
+              <dt>{text.address}</dt>
+              <dd>{text.place}</dd>
+            </div>
+            <div>
+              <dt>{text.photos}</dt>
+              <dd>
+                <a href={site.instagram}>Instagram</a>,{' '}
+                <a href={site.facebook}>Facebook</a>
+              </dd>
+            </div>
+          </dl>
+        </div>
+      </section>
+    </main>
+    <footer>
+      <div class="in">
+        <span>{text.draft}</span>
+        <span>
+          {madeBefore}
+          <a href="https://lipis.dev">Lipis</a>
+          {madeAfter}
+        </span>
+      </div>
+    </footer>
+    <script
+      id="text"
+      type="application/json"
+      is:inline
+      set:html={JSON.stringify({ boats, map: text.map }).replace(
+        /</g,
+        '\\u003c',
+      )}
+    />
+    <script>
+      import '../scripts/bay';
+      import '../scripts/boats';
+    </script>
+  </body>
+</html>
