@@ -16,6 +16,7 @@
   "dependencies": {
     "@fontsource-variable/commissioner": "^6.0.0",
     "@fontsource-variable/sofia-sans-extra-condensed": "^6.0.0",
+    "@fontsource/dela-gothic-one": "^6.0.0",
     "astro": "^7.5.3",
     "flag-icons": "^7.10.0"
   },

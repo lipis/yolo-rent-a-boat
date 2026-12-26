@@ -1,6 +1,7 @@
 import bg from './bg';
 import el from './el';
 import en from './en';
+import ja from './ja';
 import ro from './ro';
 import sr from './sr';
 
@@ -73,4 +74,4 @@ export interface Text {
   made: string;
 }
 
-export const languages: Record<string, Text> = { el, en, ro, sr, bg };
+export const languages: Record<string, Text> = { el, en, ro, sr, bg, ja };

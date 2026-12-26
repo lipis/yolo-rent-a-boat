@@ -41,7 +41,7 @@ export default {
     tooSmall: 'Няма място за всички',
     message: {
       text: 'Здравейте! Бих искал/а {boat} за {people} през {month}. В кои дни е свободна?',
-      people: { one: 'човек', other: 'души' },
+      people: { one: '{count} човек', other: '{count} души' },
       months: ['май', 'юни', 'юли', 'август', 'септември', 'октомври'],
     },
   },
