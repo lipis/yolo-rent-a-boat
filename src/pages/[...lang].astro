@@ -3,6 +3,7 @@ import { getAbsoluteLocaleUrl, getRelativeLocaleUrl } from 'astro:i18n';
 import '@fontsource-variable/commissioner';
 import '@fontsource-variable/sofia-sans-extra-condensed/wght-italic.css';
 import '../styles/global.css';
+import japanese from '@fontsource/dela-gothic-one/index.css?url';
 import bay from '../data/bay.json';
 import { list } from '../data/boats';
 import * as site from '../data/site';
@@ -17,7 +18,7 @@ export const getStaticPaths = () =>
 const { locale } = Astro.props;
 const text = languages[locale];
 const flags = import.meta.glob<string>(
-  '/node_modules/flag-icons/flags/4x3/{gr,gb,ro,rs,bg}.svg',
+  '/node_modules/flag-icons/flags/4x3/{gr,gb,ro,rs,bg,jp}.svg',
   { eager: true, query: '?url', import: 'default' },
 );
 const flag = (code: string) =>
@@ -65,6 +66,7 @@ const [madeBefore, madeAfter] = text.made.split('{lipis}');
       href={getAbsoluteLocaleUrl('en')}
     />
     <link rel="icon" href={`${base}favicon.svg`} type="image/svg+xml" />
+    {locale === 'ja' && <link rel="stylesheet" href={japanese} />}
     <meta property="og:type" content="website" />
     <meta property="og:title" content={text.title} />
     <meta property="og:description" content={text.description} />

@@ -48,7 +48,7 @@ export default {
     tooSmall: 'Δεν χωράτε όλοι',
     message: {
       text: 'Γεια σας! Θα ήθελα το {boat} για {people} τον {month}. Ποιες μέρες είναι ελεύθερο;',
-      people: { one: 'άτομο', other: 'άτομα' },
+      people: { one: '{count} άτομο', other: '{count} άτομα' },
       months: [
         'Μάιο',
         'Ιούνιο',

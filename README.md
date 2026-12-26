@@ -1,6 +1,6 @@
 # YOLO Rent a Boat
 
-Website for YOLO Rent a Boat in Vourvourou, Halkidiki, in Greek, English, Romanian, Serbian and Bulgarian.
+Website for YOLO Rent a Boat in Vourvourou, Halkidiki, in Greek, English, Romanian, Serbian, Bulgarian and Japanese.
 
 **This is a draft.** Until the site moves to the owner's domain, the footer says so and search engines are told not to index it.
 
@@ -25,7 +25,7 @@ npm run dev
 - `src/data/bay.json`: the shape of the bay. It comes from the open [Terrain Tiles](https://registry.opendata.aws/terrain-tiles/), and isn't for navigation.
 - `public/*.png`: the picture that chats show for each language, 1200×630
 
-Requests open WhatsApp with a message that is already written. The Romanian, Serbian and Bulgarian ones repeat it in English for the team.
+Requests open WhatsApp with a message that is already written. The Romanian, Serbian, Bulgarian and Japanese ones repeat it in English for the team.
 
 ## Where the facts come from
 
@@ -35,9 +35,9 @@ To confirm with the owner:
 
 - That the list has every boat of the next season. The questions page of the current site doesn't mention the Marinelo, the Compass 7br and the Sea-Doo, but its price list does.
 - That the prices hold for the next season
-- The Romanian, Serbian and Bulgarian texts, with someone who speaks each language
+- The Romanian, Serbian, Bulgarian and Japanese texts, with someone who speaks each language
 
-Built with [Astro](https://astro.build) and plain CSS, with flags from [flag-icons](https://flagicons.lipis.dev). There are no trackers or cookies, and the fonts are self-hosted.
+Built with [Astro](https://astro.build) and plain CSS, with flags from [flag-icons](https://flagicons.lipis.dev). There are no trackers or cookies, and the fonts are self-hosted: Sofia Sans, [Commissioner](https://github.com/kosbarts/Commissioner), and [Dela Gothic One](https://github.com/syakuzen/DelaGothic) for the Japanese titles.
 
 ## Deploy
 

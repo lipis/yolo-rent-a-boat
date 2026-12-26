@@ -41,7 +41,11 @@ export default {
     tooSmall: 'Nema mesta za sve',
     message: {
       text: 'Dobar dan! Želim da iznajmim {boat} za {people} u {month}. Kojim danima je slobodan?',
-      people: { one: 'osobu', few: 'osobe', other: 'osoba' },
+      people: {
+        one: '{count} osobu',
+        few: '{count} osobe',
+        other: '{count} osoba',
+      },
       months: ['maju', 'junu', 'julu', 'avgustu', 'septembru', 'oktobru'],
     },
   },

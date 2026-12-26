@@ -41,7 +41,7 @@ export default {
     tooSmall: 'Nu încăpeți toți',
     message: {
       text: 'Bună ziua! Aș dori {boat} pentru {people} în {month}. În ce zile este liberă?',
-      people: { one: 'persoană', other: 'persoane' },
+      people: { one: '{count} persoană', other: '{count} persoane' },
       months: ['mai', 'iunie', 'iulie', 'august', 'septembrie', 'octombrie'],
     },
   },

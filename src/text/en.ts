@@ -41,7 +41,7 @@ export default {
     tooSmall: 'Too small for you',
     message: {
       text: 'Hello! I would like the {boat} for {people} in {month}. Which days is it free?',
-      people: { one: 'person', other: 'people' },
+      people: { one: '{count} person', other: '{count} people' },
       months: ['May', 'June', 'July', 'August', 'September', 'October'],
     },
   },

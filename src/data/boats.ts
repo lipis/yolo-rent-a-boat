@@ -91,10 +91,13 @@ function plan({ seats, driver }: Boat, people: number) {
 /** The list of boats, written once at build time and again on every choice. */
 export function list(text: Boats, people: number, month: number) {
   const form = new Intl.PluralRules(text.lang).select(people);
+  const comma = text.lang === 'ja' ? '、' : ', ';
   const message = (texts: Boats['message'], boat: string) =>
     fill(texts.text, {
       boat,
-      people: `${people} ${texts.people[form] ?? texts.people.other}`,
+      people: fill(texts.people[form] ?? texts.people.other!, {
+        count: people,
+      }),
       month: texts.months[month],
     });
   return boats
@@ -114,7 +117,7 @@ export function list(text: Boats, people: number, month: number) {
           .flatMap((texts) => (texts ? [message(texts, name)] : []))
           .join('\n\n'),
       );
-      return `<article class="boat${fits ? '' : ' no'}">${plan(boat, people)}<div><h3>${name}</h3><p class="cap">${fill(text.upTo, { seats })}, ${text[driver]}</p></div><div class="price">${price}</div>${
+      return `<article class="boat${fits ? '' : ' no'}">${plan(boat, people)}<div><h3>${name}</h3><p class="cap">${fill(text.upTo, { seats })}${comma}${text[driver]}</p></div><div class="price">${price}</div>${
         fits
           ? `<a class="btn" href="${link}" aria-label="${text.request}: ${name}">${text.request}</a>`
           : `<p class="cap">${text.tooSmall}</p>`
